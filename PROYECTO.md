@@ -1,6 +1,6 @@
 # Child: documento maestro del proyecto (fuente única)
 
-Actualizado: 28 nov 2026 · Versión de la app: 0.39 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
+Actualizado: 30 nov 2026 · Versión de la app: 0.40 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
 
 > Cualquier sesión que trabaje en Child debe leer este archivo primero y actualizarlo al terminar. Las sesiones de Claude no comparten memoria: este documento es la memoria.
 
@@ -17,7 +17,8 @@ No es la app PICU Pocket / Arucip (ese es otro proyecto, para profesionales de t
 - **Poco texto en lo inicial**; el detalle va plegado.
 - Perfiles inclusivos: «Estamos esperando» / «Ya está con nosotros». No preguntar cómo llegó el niño; la fecha de nacimiento puede ser aproximada; la sección Embarazo es de consulta general. Tabla de curvas «niñas/niños» sin suponer nada.
 
-## 3. Estado de la app (v0.39)
+## 3. Estado de la app (v0.40)
+- v0.40 (30/11, pedido de Gonzalo) Botón «Instalar Child»: tarjeta en la bienvenida y en el inicio cuando Chrome ofrece instalar (`beforeinstallprompt`), con «Ahora no» (`S.instNo`), y siempre en Perfil con las instrucciones de Chrome (menú ⋮) y de iPhone (Compartir → Agregar a inicio). Si ya está instalada, Perfil lo dice. Sin contenido clínico.
 
 - v0.39 Registro > Dibujos (`dib`, con `lgMk`; campo `dib` por niño en `CK`): fecha, qué dibujó y qué contó (opcional), quitar con confirmación y copiar. Solo texto, sin fotos; la app no interpreta ni evalúa los dibujos. Probada en Chromium 390x844 (guardar, persistir al recargar, quitar; sin errores de consola ni desborde). Cubre «dibujos» (tanda 4, D).
 

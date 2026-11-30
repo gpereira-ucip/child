@@ -542,6 +542,7 @@ function vInicio(){
     h+='<p class="eyebrow" style="margin-top:24px">Empecemos</p>';
     h+='<button class="choice" data-a="mode" data-v="esp"><span class="ic y">'+svg("emb")+'</span><span><b>Estamos esperando</b><span class="s">Seguí el embarazo semana a semana</span></span></button>';
     h+='<button class="choice" data-a="mode" data-v="nac"><span class="ic y">'+svg("hitos")+'</span><span><b>Ya está con nosotros</b><span class="s">Desarrollo, crianza e historial</span></span></button>';
+    h+=instCard(true);
     return h;
   }
   var m=months(),w=curWeek();
@@ -555,7 +556,7 @@ function vInicio(){
   }else{
     h+='<div class="card"><h2>¿Cuándo nació?</h2><label class="f" for="in-n">Nombre (opcional)</label><input id="in-n" type="text" autocomplete="off" value="'+esc(S.name)+'" placeholder="Cómo le decimos"><label class="f" for="in-d">Fecha de nacimiento</label><input id="in-d" type="date" max="'+today()+'" value="'+esc(S.dob)+'"><p class="mut sm" style="margin-top:8px">Si no la sabés con exactitud, poné una aproximada. Se guarda solo en este dispositivo.</p><div style="margin-top:14px"><button class="btn" data-a="savep">Guardar</button></div></div>';
   }
-  h+=guiaBanner();h+='<div class="grid">'+
+  h+=guiaBanner()+instCard(true);h+='<div class="grid">'+
    '<button class="tile" data-a="tab" data-t="des"><span class="ic v">'+svg("hitos")+'</span>Desarrollo<small>Gestación o por edad</small></button>'+
    '<button class="tile" data-a="tab" data-t="crian"><span class="ic o">'+svg("crianza")+'</span>Crianza<small>Según la edad</small></button>'+
    '<button class="tile" data-a="tab" data-t="hist"><span class="ic g">'+svg("hist")+'</span>Historial<small>Información médica</small></button>'+
@@ -704,7 +705,7 @@ function openProf(){
   h+='<label class="f" for="p-p">Teléfono del pediatra</label><input id="p-p" type="tel" value="'+esc(S.ped)+'">';
   h+='<label class="f" for="p-t">Centro de toxicología</label><input id="p-t" type="tel" value="'+esc(S.tox)+'" placeholder="Agregá el de tu zona">';
   h+=profExtra();h+='<div class="row" style="margin-top:22px"><button class="btn" data-a="savepp">Guardar</button><button class="btn ghost" data-a="wipe">Borrar todo</button></div>';
-  h+='<p class="fine">Child es una guía general basada en recomendaciones de organismos de pediatría y salud. No hace diagnósticos ni reemplaza la consulta con un profesional. Versión de prueba 0.39.</p>';
+  h+='<p class="fine">Child es una guía general basada en recomendaciones de organismos de pediatría y salud. No hace diagnósticos ni reemplaza la consulta con un profesional. Versión de prueba 0.40.</p>';
   document.getElementById("shp").innerHTML=h;document.getElementById("sh").classList.add("on");
 }
 function closeSheet(){document.getElementById("sh").classList.remove("on");pm=null}
@@ -921,8 +922,22 @@ function countrySel(){
   COUNTRIES.forEach(function(c){h+='<option value="'+c[0]+'"'+((S.country||"AR")===c[0]?" selected":"")+'>'+c[1]+'</option>'});
   return h+'</select>';
 }
+/* v0.40: instalar la app (pedido de Gonzalo 30/11). Chrome avisa con beforeinstallprompt; en iPhone se instala desde Compartir. */
+var instEv=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();instEv=e;try{render(true)}catch(x){}});
+window.addEventListener("appinstalled",function(){instEv=null;try{render(true)}catch(x){}});
+function instalada(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}
+function esIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)}
+function instCard(home){
+  if(instalada())return home?"":'<div class="card flat"><h3 style="margin-top:0">App instalada</h3><p class="mut sm">Child ya está en la pantalla de tu teléfono.</p></div>';
+  if(home&&(!instEv||S.instNo))return "";
+  var how=esIOS()?"En iPhone: tocá Compartir y después «Agregar a inicio».":"Si no aparece el botón: menú ⋮ de Chrome y después «Instalar app» o «Agregar a la pantalla principal».";
+  return '<div class="card flat inst"><div style="display:flex;gap:12px;align-items:center"><img src="__ICON192__" alt="" width="44" height="44" style="border-radius:12px;flex:none"><div style="flex:1"><h3 style="margin:0">Instalá Child</h3><p class="mut sm" style="margin:2px 0 0">Queda en la pantalla del teléfono, como una app más.</p></div></div>'+
+    '<div class="row" style="margin-top:12px">'+(instEv?'<button class="btn dark s" data-a="instalar">Instalar</button>':'')+(home?'<button class="btn ghost s" data-a="instno">Ahora no</button>':'')+'</div>'+
+    (instEv?'':'<p class="mut sm" style="margin:8px 0 0">'+how+'</p>')+'</div>';
+}
 function profExtra(){
-  var h=kidsCard()+'<div class="card flat" style="margin-top:22px"><h3 style="margin-top:0">Código de bloqueo</h3><p class="mut sm">'+(S.pin?"Activado. Se pide al abrir la app y al volver tras un minuto.":"Pedí un código de 4 dígitos para abrir la app.")+' Es una barrera de privacidad: no cifra los datos.</p><input id="p-pin" type="tel" inputmode="numeric" maxlength="4" placeholder="4 dígitos" style="margin:10px 0"><div class="row"><button class="btn dark s" data-a="setpin">'+(S.pin?"Cambiar":"Activar")+'</button>'+(S.pin?'<button class="btn ghost s" data-a="clearpin">Quitar</button>':'')+'</div><p id="pin-m" class="mut sm" style="margin-top:8px"></p></div>';
+  var h=instCard(false)+kidsCard()+'<div class="card flat" style="margin-top:22px"><h3 style="margin-top:0">Código de bloqueo</h3><p class="mut sm">'+(S.pin?"Activado. Se pide al abrir la app y al volver tras un minuto.":"Pedí un código de 4 dígitos para abrir la app.")+' Es una barrera de privacidad: no cifra los datos.</p><input id="p-pin" type="tel" inputmode="numeric" maxlength="4" placeholder="4 dígitos" style="margin:10px 0"><div class="row"><button class="btn dark s" data-a="setpin">'+(S.pin?"Cambiar":"Activar")+'</button>'+(S.pin?'<button class="btn ghost s" data-a="clearpin">Quitar</button>':'')+'</div><p id="pin-m" class="mut sm" style="margin-top:8px"></p></div>';
   h+='<div class="card flat"><h3 style="margin-top:0">Tus datos</h3><p class="mut sm">Todo está solo en este dispositivo. Descargá una copia para no perderlo si cambiás de teléfono.</p><div class="row" style="margin-top:10px"><button class="btn ghost s" data-a="export">Descargar copia</button><label class="btn ghost s" for="imp" style="cursor:pointer">Restaurar copia</label></div><input id="imp" type="file" accept=".json,application/json" hidden></div>';
   h+='<button class="btn ghost" data-a="ficha" style="margin-bottom:10px">Ficha de emergencia</button><button class="btn ghost" data-a="about">Acerca de Child, fuentes y revisión</button>';
   return h;
@@ -943,10 +958,11 @@ function doExport(){
 }
 function openAbout(){
   var rev=REVIEW.revisor?esc(REVIEW.revisor)+" ("+esc(REVIEW.fecha)+")":"pendiente";
-  var h=CLOSEX+'<h2>Acerca de Child</h2><p class="mut sm">Versión de prueba 0.39</p>';
+  var h=CLOSEX+'<h2>Acerca de Child</h2><p class="mut sm">Versión de prueba 0.40</p>';
   h+='<div class="banner amb">Estado del contenido: borrador. Revisión médica: '+rev+'.</div>';
   h+='<h3>Fuentes</h3><ul class="sm"><li>Hitos: CDC y AAP (2022).</li><li>Pantallas: OMS (2019) y AAP.</li><li>Sueño: AASM (2016) y AAP.</li><li>Alimentación y crianza: OMS, AAP y SAP.</li><li>Embarazo: textos de embriología y obstetricia, por contrastar con la bibliografía de la cátedra.</li></ul>';
   h+='<h3>Qué es y qué no es</h3><p class="sm">Child es una guía general. No diagnostica, no indica tratamientos ni reemplaza la consulta con un profesional. Las ilustraciones del embarazo son esquemáticas.</p>';
+  h+='<h3>Novedades de la 0.40</h3><ul class="sm"><li>Botón «Instalar Child» en el inicio y en Perfil: la app queda en la pantalla del teléfono como cualquier otra, con su ícono.</li></ul>';
   h+='<h3>Novedades de la 0.39</h3><ul class="sm"><li>Registro: nueva pestaña «Dibujos» para anotar los dibujos que hace (qué dibujó y qué contó), con fecha. Se puede quitar y copiar. Es un recuerdo de la familia: la app no interpreta ni evalúa los dibujos. Sin fotos.</li></ul>';
   h+='<h3>Novedades de la 0.38</h3><ul class="sm"><li>Registro: nueva pestaña «Leche» para anotar la leche extraída que guardaste o usaste, en mililitros, con fecha y nota. Se puede quitar y copiar. Solo registra: no da pautas de conservación ni de cantidades.</li></ul>';
   h+='<h3>Novedades de la 0.37</h3><ul class="sm"><li>Registro: nueva pestaña «Casa lista», una lista propia para ir tildando lo que falta preparar en casa. Se puede quitar y copiar con [ ]/[x]. La app no sugiere ítems ni da indicaciones.</li></ul>';
@@ -980,6 +996,8 @@ document.addEventListener("click",function(ev){
   else if(a==="resumen")openResumen();
   else if(a==="resact"){var w=t.getAttribute("data-w"),tx=resumen();if(w==="copy")copyTxt(tx,t);else if(w==="share")shareTxt(tx,"Resumen para la consulta",t);else printTxt(tx)}
   else if(a==="ficha")openFicha();
+  else if(a==="instalar"){if(instEv){var ev=instEv;ev.prompt();ev.userChoice.then(function(r){if(r&&r.outcome==="accepted")instEv=null;render(true)}).catch(function(){})}}
+  else if(a==="instno"){S.instNo=1;save();render(true)}
   else if(a==="savefi")saveFicha();
   else if(a==="fiact"){var w2=t.getAttribute("data-w"),tf=fichaText();if(w2==="copy")copyTxt(tf,t);else if(w2==="share")shareTxt(tf,"Ficha de emergencia",t);else printTxt(tf)}
   else if(a==="sos")openSOS();
