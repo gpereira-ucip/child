@@ -705,7 +705,7 @@ function openProf(){
   h+='<label class="f" for="p-p">Teléfono del pediatra</label><input id="p-p" type="tel" value="'+esc(S.ped)+'">';
   h+='<label class="f" for="p-t">Centro de toxicología</label><input id="p-t" type="tel" value="'+esc(S.tox)+'" placeholder="Agregá el de tu zona">';
   h+=profExtra();h+='<div class="row" style="margin-top:22px"><button class="btn" data-a="savepp">Guardar</button><button class="btn ghost" data-a="wipe">Borrar todo</button></div>';
-  h+='<p class="fine">Child es una guía general basada en recomendaciones de organismos de pediatría y salud. No hace diagnósticos ni reemplaza la consulta con un profesional. Versión de prueba 0.41.</p>';
+  h+='<p class="fine">Child es una guía general basada en recomendaciones de organismos de pediatría y salud. No hace diagnósticos ni reemplaza la consulta con un profesional. Versión de prueba 0.42.</p>';
   document.getElementById("shp").innerHTML=h;document.getElementById("sh").classList.add("on");
 }
 function closeSheet(){document.getElementById("sh").classList.remove("on");pm=null}
@@ -958,10 +958,11 @@ function doExport(){
 }
 function openAbout(){
   var rev=REVIEW.revisor?esc(REVIEW.revisor)+" ("+esc(REVIEW.fecha)+")":"pendiente";
-  var h=CLOSEX+'<h2>Acerca de Child</h2><p class="mut sm">Versión de prueba 0.41</p>';
+  var h=CLOSEX+'<h2>Acerca de Child</h2><p class="mut sm">Versión de prueba 0.42</p>';
   h+='<div class="banner amb">Estado del contenido: borrador. Revisión médica: '+rev+'.</div>';
   h+='<h3>Fuentes</h3><ul class="sm"><li>Hitos: CDC y AAP (2022).</li><li>Pantallas: OMS (2019) y AAP.</li><li>Sueño: AASM (2016) y AAP.</li><li>Alimentación y crianza: OMS, AAP y SAP.</li><li>Embarazo: textos de embriología y obstetricia, por contrastar con la bibliografía de la cátedra.</li></ul>';
   h+='<h3>Qué es y qué no es</h3><p class="sm">Child es una guía general. No diagnostica, no indica tratamientos ni reemplaza la consulta con un profesional. Las ilustraciones del embarazo son esquemáticas.</p>';
+  h+='<h3>Novedades de la 0.42</h3><ul class="sm"><li>Línea de tiempo: ahora también muestra los favoritos anotados (cuentos, canciones y juegos, con su filtro «Favoritos»). Sigue siendo solo lectura.</li></ul>';
   h+='<h3>Novedades de la 0.41</h3><ul class="sm"><li>Línea de tiempo: ahora también muestra los dibujos anotados (con su filtro «Dibujos»). Sigue siendo solo lectura.</li></ul>';
   h+='<h3>Novedades de la 0.40</h3><ul class="sm"><li>Botón «Instalar Child» en el inicio y en Perfil: la app queda en la pantalla del teléfono como cualquier otra, con su ícono.</li></ul>';
   h+='<h3>Novedades de la 0.39</h3><ul class="sm"><li>Registro: nueva pestaña «Dibujos» para anotar los dibujos que hace (qué dibujó y qué contó), con fecha. Se puede quitar y copiar. Es un recuerdo de la familia: la app no interpreta ni evalúa los dibujos. Sin fotos.</li></ul>';
@@ -2921,7 +2922,7 @@ lgMk({"t": "lec", "p": "lec", "key": "lec", "chip": "Leche", "title": "Leche ext
 lgMk({"t": "dib", "p": "dib", "key": "dib", "chip": "Dibujos", "title": "Sus dibujos", "intro": "Anotá los dibujos que hace: qué dibujó y qué contó sobre él, con la fecha. Es un recuerdo de la familia: la app no interpreta ni evalúa los dibujos. No guarda fotos. Queda en este dispositivo.", "tl": "Qué dibujó", "ph": "Ej.: la casa con el perro", "nl": "Qué contó", "list": "Dibujos", "max": 120});
 /* ===== v0.27: linea de tiempo familiar ===== */
 var ltF="todo";
-var LT_T={alb:"Álbum",lgr:"Logro",car:"Carta",bar:"Barriga",dl:"Día libre",sec:"Cole",pal:"Palabras",dib:"Dibujos"};
+var LT_T={alb:"Álbum",lgr:"Logro",car:"Carta",bar:"Barriga",dl:"Día libre",sec:"Cole",pal:"Palabras",dib:"Dibujos",fav:"Favoritos"};
 function ltItems(){
   var o=[];
   (S.alb||[]).forEach(function(x){if(x.d)o.push({k:"alb",d:x.d,t:x.t||"Recuerdo",n:x.n||""})});
@@ -2932,14 +2933,15 @@ function ltItems(){
   (S.sec||[]).forEach(function(x){if(x.d)o.push({k:"sec",d:x.d,t:x.t||"Anotación de la escuela",n:SEC_T[x.k]||SEC_T[4]})});
   (S.pal||[]).forEach(function(x){if(x.d)o.push({k:"pal",d:x.d,t:x.t,n:x.n||""})});
   (S.dib||[]).forEach(function(x){if(x.d)o.push({k:"dib",d:x.d,t:x.t||"Dibujo",n:x.n||""})});
+  (S.fav||[]).forEach(function(x){if(x.d){var m=lgLine(LGC.fav,x);o.push({k:"fav",d:x.d,t:x.t||"Favorito",n:(m?m+(x.n?": ":""):"")+(x.n||"")})}});
   o.sort(function(x,y){return x.d<y.d?1:x.d>y.d?-1:0});
   return ltF==="todo"?o:o.filter(function(x){return x.k===ltF});
 }
 function vLt(){
   var L=ltItems();
-  var h='<p class="eyebrow">Línea de tiempo</p><h1 class="h1" style="margin-bottom:6px">Lo que fuimos anotando</h1><p class="mut" style="margin-bottom:14px">Junta, por fecha, lo que ya escribiste en Álbum, Logros, Cartas, Barriga, Cole, Palabras, Dibujos y Día libre (los que ya pasaron). No agrega nada nuevo: para cambiar algo, andá a su pestaña. Queda en este dispositivo.</p>';
+  var h='<p class="eyebrow">Línea de tiempo</p><h1 class="h1" style="margin-bottom:6px">Lo que fuimos anotando</h1><p class="mut" style="margin-bottom:14px">Junta, por fecha, lo que ya escribiste en Álbum, Logros, Cartas, Barriga, Cole, Palabras, Dibujos, Favoritos y Día libre (los que ya pasaron). No agrega nada nuevo: para cambiar algo, andá a su pestaña. Queda en este dispositivo.</p>';
   h+='<div class="chips fl" style="margin-bottom:10px">';
-  [["todo","Todo"],["alb","Álbum"],["lgr","Logros"],["car","Cartas"],["bar","Barriga"],["dl","Día libre"],["sec","Cole"],["pal","Palabras"],["dib","Dibujos"]].forEach(function(c){h+='<button class="chip'+(ltF===c[0]?" on":"")+'" data-a="ltf" data-v="'+c[0]+'">'+c[1]+'</button>'});
+  [["todo","Todo"],["alb","Álbum"],["lgr","Logros"],["car","Cartas"],["bar","Barriga"],["dl","Día libre"],["sec","Cole"],["pal","Palabras"],["dib","Dibujos"],["fav","Favoritos"]].forEach(function(c){h+='<button class="chip'+(ltF===c[0]?" on":"")+'" data-a="ltf" data-v="'+c[0]+'">'+c[1]+'</button>'});
   h+='</div>';
   if(!L.length)h+='<p class="mut">Todavía no hay anotaciones para mostrar.</p>';
   L.forEach(function(x){
