@@ -1,6 +1,6 @@
 # Child: documento maestro del proyecto (fuente única)
 
-Actualizado: 2 dic 2026 · Versión de la app: 0.42 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
+Actualizado: 3 dic 2026 · Versión de la app: 0.43 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
 
 > Cualquier sesión que trabaje en Child debe leer este archivo primero y actualizarlo al terminar. Las sesiones de Claude no comparten memoria: este documento es la memoria.
 
@@ -17,7 +17,9 @@ No es la app PICU Pocket / Arucip (ese es otro proyecto, para profesionales de t
 - **Poco texto en lo inicial**; el detalle va plegado.
 - Perfiles inclusivos: «Estamos esperando» / «Ya está con nosotros». No preguntar cómo llegó el niño; la fecha de nacimiento puede ser aproximada; la sección Embarazo es de consulta general. Tabla de curvas «niñas/niños» sin suponer nada.
 
-## 3. Estado de la app (v0.42)
+## 3. Estado de la app (v0.43)
+- v0.43 (3/12) Registro > Primeras veces (`pri`, con `lgMk`; campo `pri` por niño en `CK`): fecha, qué fue la primera vez y cómo fue (opcional), quitar con confirmación y copiar; también en la Línea de tiempo con su chip (`LT_T`). Solo texto, sin contenido clínico: no compara con edades esperadas. Probada en Chromium 390x844 (guardar, verla en la línea, persistir al recargar; sin errores de consola ni desborde).
+
 - v0.42 (2/12) Línea de tiempo (`ltItems`, `LT_T`): suma los Favoritos (`S.fav`, tipo `fav`; título = nombre, nota = tipo y nota: «Canción: Antes de dormir») con su chip de filtro. Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (dos favoritos y un dibujo cargados, filtro, sin errores de consola ni desborde). Decisión de la corrida, igual que Dibujos y Palabras; confirmar.
 
 - v0.41 (1/12) Línea de tiempo (`ltItems`, `LT_T`): suma los Dibujos (`S.dib`, tipo `dib`; título = qué dibujó, nota = qué contó) con su chip de filtro. Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (guardar un dibujo, verlo en la línea y con el filtro, recargar; sin errores de consola ni desborde). Decisión de la corrida, por ser igual de personal que Palabras; confirmar.
@@ -130,7 +132,7 @@ Basada en un resumen que pegó el usuario (no verificado una por una). Lo que se
 - Pedir al usuario que habilite argentina.gob.ar en la red del entorno (o que suba el PDF del calendario) para cargar el calendario de vacunación con fuente oficial. Seguir con las ⏳ de la sección 7 quater cuando haya texto.
 - Hasta la adolescencia: las curvas de 5 a 19 años quedaron hechas en v0.18 (falta la revisión médica y decidir si se quiere un gráfico continuo de 0 a 19 años); faltan hitos y contenido clínico de 6 a 18 años (hoy solo etapas cualitativas en borrador), y los capítulos de la Guía para esas edades.
 - Preguntas: confirmar con el usuario cómo quiere que se responda (hoy el hermano responde por WhatsApp o correo y se pega la respuesta; no hay servidor). Si el hermano va a escribir el contenido de ese apartado, definir el formato.
-- Ideas acotadas para próximas corridas sin contenido clínico (de la comparación 7 ter; ya hechos: favoritos en la línea de tiempo v0.42, dibujos en la línea de tiempo v0.41, dibujos v0.39, palabras, consultas, favoritos, casa lista y leche extraída v0.34 a v0.38, Cole en la línea de tiempo v0.33, seguimiento escolar v0.32, tarjeta de escuela v0.31, plan familiar v0.30, día libre v0.28 (en la línea de tiempo desde v0.29), línea de tiempo familiar v0.27, cuaderno entre cuidadores v0.26, check-in de ánimo v0.25, logros del cuidador v0.24, red de apoyo v0.23, registro de la barriga v0.22, cartas al bebé v0.20, lista de nombres v0.21, preguntas para mi equipo en el plan de parto v0.19, hoja para quien cuida / modo niñera v0.17, rutina del día v0.16, turnos de cuidado v0.15, cronómetro de lactancia v0.10, gastos médicos v0.12, tareas y lista de compras v0.13, línea de tiempo del álbum en el resumen v0.14): pictogramas para la rutina (necesitan ilustraciones con licencia), fotos en el álbum (comprimidas, con límite de espacio).
+- Ideas acotadas para próximas corridas sin contenido clínico (de la comparación 7 ter; ya hechos: primeras veces v0.43, favoritos en la línea de tiempo v0.42, dibujos en la línea de tiempo v0.41, dibujos v0.39, palabras, consultas, favoritos, casa lista y leche extraída v0.34 a v0.38, Cole en la línea de tiempo v0.33, seguimiento escolar v0.32, tarjeta de escuela v0.31, plan familiar v0.30, día libre v0.28 (en la línea de tiempo desde v0.29), línea de tiempo familiar v0.27, cuaderno entre cuidadores v0.26, check-in de ánimo v0.25, logros del cuidador v0.24, red de apoyo v0.23, registro de la barriga v0.22, cartas al bebé v0.20, lista de nombres v0.21, preguntas para mi equipo en el plan de parto v0.19, hoja para quien cuida / modo niñera v0.17, rutina del día v0.16, turnos de cuidado v0.15, cronómetro de lactancia v0.10, gastos médicos v0.12, tareas y lista de compras v0.13, línea de tiempo del álbum en el resumen v0.14): pictogramas para la rutina (necesitan ilustraciones con licencia), fotos en el álbum (comprimidas, con límite de espacio).
 - Cargar capítulos que el usuario entregue en `BODY[n]` (prioridad: 3, 6, 8, 9, 10 para cerrar la Parte I).
 - Calendario de vacunación de Argentina con la fuente oficial (no de memoria). Capítulo 16.
 - Calendario de controles (cap. 12) y salud bucal, visual y auditiva (19, 20) cuando haya texto.
@@ -139,6 +141,7 @@ Basada en un resumen que pegó el usuario (no verificado una por una). Lo que se
 - Versión nativa (notificaciones, widgets, cifrado real).
 
 ## 9. Pendientes de revisión humana
+- Primeras veces (v0.43): revisar el texto de presentación (general, sin contenido clínico); se sumó a la Línea de tiempo por decisión de la corrida; confirmar.
 - Dibujos (v0.39): revisar el texto de presentación (general, sin contenido clínico). En v0.41 se sumó a la Línea de tiempo (decisión de la corrida); confirmar si se prefiere así.
 - v0.34 a v0.38: revisar los textos de presentación de Palabras, Consultas, Favoritos, Casa lista y Leche. Leche (v0.38) no da pautas de conservación ni cantidades: si se quieren, necesitan fuente oficial. En la Línea de tiempo están Palabras, Dibujos (v0.41) y Favoritos (v0.42); Consultas quedó afuera por ser más personal: confirmar si se prefiere así.
 - Cole (v0.32/v0.33): revisar el texto de presentación y los cinco tipos (general, sin contenido clínico). En v0.33 se sumó a la Línea de tiempo (decisión de la corrida, por ser lo menos personal); confirmar si se prefiere así.
