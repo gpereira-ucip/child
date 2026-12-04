@@ -1,6 +1,6 @@
 # Child: documento maestro del proyecto (fuente única)
 
-Actualizado: 3 dic 2026 · Versión de la app: 0.43 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
+Actualizado: 4 dic 2026 · Versión de la app: 0.44 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
 
 > Cualquier sesión que trabaje en Child debe leer este archivo primero y actualizarlo al terminar. Las sesiones de Claude no comparten memoria: este documento es la memoria.
 
@@ -17,7 +17,9 @@ No es la app PICU Pocket / Arucip (ese es otro proyecto, para profesionales de t
 - **Poco texto en lo inicial**; el detalle va plegado.
 - Perfiles inclusivos: «Estamos esperando» / «Ya está con nosotros». No preguntar cómo llegó el niño; la fecha de nacimiento puede ser aproximada; la sección Embarazo es de consulta general. Tabla de curvas «niñas/niños» sin suponer nada.
 
-## 3. Estado de la app (v0.43)
+## 3. Estado de la app (v0.44)
+- v0.44 (4/12) Línea de tiempo: buscador de texto (`ltQ`, `ltNorm`, `ltList`; campo `#lt-q`): filtra por título, nota y tipo sin distinguir mayúsculas ni tildes, junto con los chips, y acota «Copiar la lista». Actualiza solo la lista (`#lt-list`) para no perder el foco al escribir. Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (búsqueda con y sin resultados, combinada con filtro; sin errores de consola ni desborde).
+
 - v0.43 (3/12) Registro > Primeras veces (`pri`, con `lgMk`; campo `pri` por niño en `CK`): fecha, qué fue la primera vez y cómo fue (opcional), quitar con confirmación y copiar; también en la Línea de tiempo con su chip (`LT_T`). Solo texto, sin contenido clínico: no compara con edades esperadas. Probada en Chromium 390x844 (guardar, verla en la línea, persistir al recargar; sin errores de consola ni desborde).
 
 - v0.42 (2/12) Línea de tiempo (`ltItems`, `LT_T`): suma los Favoritos (`S.fav`, tipo `fav`; título = nombre, nota = tipo y nota: «Canción: Antes de dormir») con su chip de filtro. Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (dos favoritos y un dibujo cargados, filtro, sin errores de consola ni desborde). Decisión de la corrida, igual que Dibujos y Palabras; confirmar.
@@ -141,6 +143,7 @@ Basada en un resumen que pegó el usuario (no verificado una por una). Lo que se
 - Versión nativa (notificaciones, widgets, cifrado real).
 
 ## 9. Pendientes de revisión humana
+- Buscador de la Línea de tiempo (v0.44): revisar el texto del campo («Buscar en lo anotado») y el aviso sin resultados.
 - Primeras veces (v0.43): revisar el texto de presentación (general, sin contenido clínico); se sumó a la Línea de tiempo por decisión de la corrida; confirmar.
 - Dibujos (v0.39): revisar el texto de presentación (general, sin contenido clínico). En v0.41 se sumó a la Línea de tiempo (decisión de la corrida); confirmar si se prefiere así.
 - v0.34 a v0.38: revisar los textos de presentación de Palabras, Consultas, Favoritos, Casa lista y Leche. Leche (v0.38) no da pautas de conservación ni cantidades: si se quieren, necesitan fuente oficial. En la Línea de tiempo están Palabras, Dibujos (v0.41) y Favoritos (v0.42); Consultas quedó afuera por ser más personal: confirmar si se prefiere así.
