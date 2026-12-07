@@ -705,7 +705,7 @@ function openProf(){
   h+='<label class="f" for="p-p">Teléfono del pediatra</label><input id="p-p" type="tel" value="'+esc(S.ped)+'">';
   h+='<label class="f" for="p-t">Centro de toxicología</label><input id="p-t" type="tel" value="'+esc(S.tox)+'" placeholder="Agregá el de tu zona">';
   h+=profExtra();h+='<div class="row" style="margin-top:22px"><button class="btn" data-a="savepp">Guardar</button><button class="btn ghost" data-a="wipe">Borrar todo</button></div>';
-  h+='<p class="fine">Child es una guía general basada en recomendaciones de organismos de pediatría y salud. No hace diagnósticos ni reemplaza la consulta con un profesional. Versión de prueba 0.45.</p>';
+  h+='<p class="fine">Child es una guía general basada en recomendaciones de organismos de pediatría y salud. No hace diagnósticos ni reemplaza la consulta con un profesional. Versión de prueba 0.46.</p>';
   document.getElementById("shp").innerHTML=h;document.getElementById("sh").classList.add("on");
 }
 function closeSheet(){document.getElementById("sh").classList.remove("on");pm=null}
@@ -958,10 +958,11 @@ function doExport(){
 }
 function openAbout(){
   var rev=REVIEW.revisor?esc(REVIEW.revisor)+" ("+esc(REVIEW.fecha)+")":"pendiente";
-  var h=CLOSEX+'<h2>Acerca de Child</h2><p class="mut sm">Versión de prueba 0.45</p>';
+  var h=CLOSEX+'<h2>Acerca de Child</h2><p class="mut sm">Versión de prueba 0.46</p>';
   h+='<div class="banner amb">Estado del contenido: borrador. Revisión médica: '+rev+'.</div>';
   h+='<h3>Fuentes</h3><ul class="sm"><li>Hitos: CDC y AAP (2022).</li><li>Pantallas: OMS (2019) y AAP.</li><li>Sueño: AASM (2016) y AAP.</li><li>Alimentación y crianza: OMS, AAP y SAP.</li><li>Embarazo: textos de embriología y obstetricia, por contrastar con la bibliografía de la cátedra.</li></ul>';
   h+='<h3>Qué es y qué no es</h3><p class="sm">Child es una guía general. No diagnostica, no indica tratamientos ni reemplaza la consulta con un profesional. Las ilustraciones del embarazo son esquemáticas.</p>';
+  h+='<h3>Novedades de la 0.46</h3><ul class="sm"><li>Línea de tiempo: un botón para elegir si se ve primero lo más nuevo o lo más antiguo. «Copiar la lista» sigue copiando de lo más antiguo a lo más nuevo. Es solo lectura.</li></ul>';
   h+='<h3>Novedades de la 0.45</h3><ul class="sm"><li>Línea de tiempo: ahora dice cuántas anotaciones hay («12 anotaciones» o «Mostrando 3 de 12» cuando usás el buscador o un filtro). Es solo lectura.</li></ul>';
   h+='<h3>Novedades de la 0.44</h3><ul class="sm"><li>Línea de tiempo: nuevo buscador para encontrar algo de lo anotado por una palabra (no distingue mayúsculas ni tildes). Funciona junto con los filtros y también acota «Copiar la lista». Es solo lectura.</li></ul>';
   h+='<h3>Novedades de la 0.43</h3><ul class="sm"><li>Registro: nueva pestaña «Primeras veces» para anotar esos momentos que quieren recordar (la primera vez en la pileta, el primer viaje), con fecha y una nota. Se puede quitar y copiar, y también aparece en la Línea de tiempo con su filtro. Es un recuerdo de la familia: la app no evalúa ni compara con edades esperadas.</li></ul>';
@@ -2925,7 +2926,7 @@ lgMk({"t": "lec", "p": "lec", "key": "lec", "chip": "Leche", "title": "Leche ext
 lgMk({"t": "pri", "p": "pri", "key": "pri", "chip": "Primeras veces", "title": "Primeras veces", "intro": "Anotá las primeras veces que quieran recordar: el primer baño en el mar, el primer día de pileta, el primer viaje, con la fecha. Es un recuerdo de la familia: la app no evalúa ni compara con edades esperadas. Queda en este dispositivo.", "tl": "Qué fue la primera vez", "ph": "Ej.: primera vez en la pileta", "nl": "Cómo fue", "list": "Primeras veces", "max": 120});
 lgMk({"t": "dib", "p": "dib", "key": "dib", "chip": "Dibujos", "title": "Sus dibujos", "intro": "Anotá los dibujos que hace: qué dibujó y qué contó sobre él, con la fecha. Es un recuerdo de la familia: la app no interpreta ni evalúa los dibujos. No guarda fotos. Queda en este dispositivo.", "tl": "Qué dibujó", "ph": "Ej.: la casa con el perro", "nl": "Qué contó", "list": "Dibujos", "max": 120});
 /* ===== v0.27: linea de tiempo familiar ===== */
-var ltF="todo",ltQ="",ltTot=0;
+var ltF="todo",ltQ="",ltTot=0,ltOrd="n";
 function ltNorm(x){return String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 var LT_T={alb:"Álbum",lgr:"Logro",car:"Carta",bar:"Barriga",dl:"Día libre",sec:"Cole",pal:"Palabras",dib:"Dibujos",fav:"Favoritos",pri:"Primeras veces"};
 function ltItems(){
@@ -2948,6 +2949,7 @@ function ltItems(){
 }
 function ltList(){
   var L=ltItems(),h="";
+  if(ltOrd==="a")L=L.slice().reverse();
   if(!L.length)h+='<p class="mut">'+(ltQ.trim()?'No hay anotaciones que coincidan con esa búsqueda.':'Todavía no hay anotaciones para mostrar.')+'</p>';
   if(ltTot)h+='<p class="mut sm" id="lt-n" aria-live="polite" style="margin:0 0 8px">'+(L.length===ltTot?(ltTot===1?'1 anotación':ltTot+' anotaciones'):'Mostrando '+L.length+' de '+ltTot)+'</p>';
   L.forEach(function(x){
@@ -2961,7 +2963,7 @@ function vLt(){
   h+='<input id="lt-q" type="text" placeholder="Buscar en lo anotado" aria-label="Buscar en la línea de tiempo" maxlength="60" autocomplete="off" value="'+esc(ltQ)+'" style="margin-bottom:10px">';
   h+='<div class="chips fl" style="margin-bottom:10px">';
   [["todo","Todo"],["alb","Álbum"],["lgr","Logros"],["car","Cartas"],["bar","Barriga"],["dl","Día libre"],["sec","Cole"],["pal","Palabras"],["dib","Dibujos"],["fav","Favoritos"],["pri","Primeras veces"]].forEach(function(c){h+='<button class="chip'+(ltF===c[0]?" on":"")+'" data-a="ltf" data-v="'+c[0]+'">'+c[1]+'</button>'});
-  h+='</div><div id="lt-list">'+ltList()+'</div>';
+  h+='</div><div class="chips fl" style="margin-bottom:10px"><button class="chip" data-a="ltord" aria-label="Cambiar el orden de la lista">'+(ltOrd==="a"?'Orden: primero lo más antiguo':'Orden: primero lo más nuevo')+'</button></div><div id="lt-list">'+ltList()+'</div>';
   return h;
 }
 document.addEventListener("input",function(ev){
@@ -2982,6 +2984,7 @@ document.addEventListener("click",function(ev){
   if(!t||t===document)return;
   var a=t.getAttribute("data-a");
   if(a==="ltf"){ltF=t.getAttribute("data-v");render(true)}
+  else if(a==="ltord"){ltOrd=ltOrd==="a"?"n":"a";render(true)}
   else if(a==="ltcopy"){copyTxt(ltText(),t)}
 });
 

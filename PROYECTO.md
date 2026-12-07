@@ -1,6 +1,6 @@
 # Child: documento maestro del proyecto (fuente única)
 
-Actualizado: 6 dic 2026 · Versión de la app: 0.45 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
+Actualizado: 7 dic 2026 · Versión de la app: 0.46 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
 
 > Cualquier sesión que trabaje en Child debe leer este archivo primero y actualizarlo al terminar. Las sesiones de Claude no comparten memoria: este documento es la memoria.
 
@@ -17,7 +17,9 @@ No es la app PICU Pocket / Arucip (ese es otro proyecto, para profesionales de t
 - **Poco texto en lo inicial**; el detalle va plegado.
 - Perfiles inclusivos: «Estamos esperando» / «Ya está con nosotros». No preguntar cómo llegó el niño; la fecha de nacimiento puede ser aproximada; la sección Embarazo es de consulta general. Tabla de curvas «niñas/niños» sin suponer nada.
 
-## 3. Estado de la app (v0.45)
+## 3. Estado de la app (v0.46)
+- v0.46 (7/12) Línea de tiempo: botón de orden (`ltOrd`, `data-a="ltord"`): primero lo más nuevo (por defecto) o lo más antiguo; «Copiar la lista» sigue copiando de lo más antiguo a lo más nuevo. Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (ambos órdenes; sin errores de consola ni desborde).
+
 - v0.45 (6/12) Línea de tiempo: contador (`ltTot`, párrafo `#lt-n`, aria-live) que dice «N anotaciones» o «Mostrando X de N» cuando hay filtro o búsqueda; se actualiza con el buscador. Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (todo, búsqueda con y sin resultados, filtro; sin errores de consola ni desborde).
 
 - v0.44 (4/12) Línea de tiempo: buscador de texto (`ltQ`, `ltNorm`, `ltList`; campo `#lt-q`): filtra por título, nota y tipo sin distinguir mayúsculas ni tildes, junto con los chips, y acota «Copiar la lista». Actualiza solo la lista (`#lt-list`) para no perder el foco al escribir. Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (búsqueda con y sin resultados, combinada con filtro; sin errores de consola ni desborde).
@@ -145,6 +147,7 @@ Basada en un resumen que pegó el usuario (no verificado una por una). Lo que se
 - Versión nativa (notificaciones, widgets, cifrado real).
 
 ## 9. Pendientes de revisión humana
+- Orden de la Línea de tiempo (v0.46): revisar los textos «Orden: primero lo más nuevo / más antiguo».
 - Contador de la Línea de tiempo (v0.45): revisar los textos «N anotaciones» y «Mostrando X de N».
 - Buscador de la Línea de tiempo (v0.44): revisar el texto del campo («Buscar en lo anotado») y el aviso sin resultados.
 - Primeras veces (v0.43): revisar el texto de presentación (general, sin contenido clínico); se sumó a la Línea de tiempo por decisión de la corrida; confirmar.
