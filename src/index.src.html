@@ -705,7 +705,7 @@ function openProf(){
   h+='<label class="f" for="p-p">Teléfono del pediatra</label><input id="p-p" type="tel" value="'+esc(S.ped)+'">';
   h+='<label class="f" for="p-t">Centro de toxicología</label><input id="p-t" type="tel" value="'+esc(S.tox)+'" placeholder="Agregá el de tu zona">';
   h+=profExtra();h+='<div class="row" style="margin-top:22px"><button class="btn" data-a="savepp">Guardar</button><button class="btn ghost" data-a="wipe">Borrar todo</button></div>';
-  h+='<p class="fine">Child es una guía general basada en recomendaciones de organismos de pediatría y salud. No hace diagnósticos ni reemplaza la consulta con un profesional. Versión de prueba 0.46.</p>';
+  h+='<p class="fine">Child es una guía general basada en recomendaciones de organismos de pediatría y salud. No hace diagnósticos ni reemplaza la consulta con un profesional. Versión de prueba 0.47.</p>';
   document.getElementById("shp").innerHTML=h;document.getElementById("sh").classList.add("on");
 }
 function closeSheet(){document.getElementById("sh").classList.remove("on");pm=null}
@@ -958,10 +958,11 @@ function doExport(){
 }
 function openAbout(){
   var rev=REVIEW.revisor?esc(REVIEW.revisor)+" ("+esc(REVIEW.fecha)+")":"pendiente";
-  var h=CLOSEX+'<h2>Acerca de Child</h2><p class="mut sm">Versión de prueba 0.46</p>';
+  var h=CLOSEX+'<h2>Acerca de Child</h2><p class="mut sm">Versión de prueba 0.47</p>';
   h+='<div class="banner amb">Estado del contenido: borrador. Revisión médica: '+rev+'.</div>';
   h+='<h3>Fuentes</h3><ul class="sm"><li>Hitos: CDC y AAP (2022).</li><li>Pantallas: OMS (2019) y AAP.</li><li>Sueño: AASM (2016) y AAP.</li><li>Alimentación y crianza: OMS, AAP y SAP.</li><li>Embarazo: textos de embriología y obstetricia, por contrastar con la bibliografía de la cátedra.</li></ul>';
   h+='<h3>Qué es y qué no es</h3><p class="sm">Child es una guía general. No diagnostica, no indica tratamientos ni reemplaza la consulta con un profesional. Las ilustraciones del embarazo son esquemáticas.</p>';
+  h+='<h3>Novedades de la 0.47</h3><ul class="sm"><li>Línea de tiempo: un botón «Quitar búsqueda y filtro» para volver a ver todo de una vez (aparece cuando hay una búsqueda o un filtro). Es solo lectura.</li></ul>';
   h+='<h3>Novedades de la 0.46</h3><ul class="sm"><li>Línea de tiempo: un botón para elegir si se ve primero lo más nuevo o lo más antiguo. «Copiar la lista» sigue copiando de lo más antiguo a lo más nuevo. Es solo lectura.</li></ul>';
   h+='<h3>Novedades de la 0.45</h3><ul class="sm"><li>Línea de tiempo: ahora dice cuántas anotaciones hay («12 anotaciones» o «Mostrando 3 de 12» cuando usás el buscador o un filtro). Es solo lectura.</li></ul>';
   h+='<h3>Novedades de la 0.44</h3><ul class="sm"><li>Línea de tiempo: nuevo buscador para encontrar algo de lo anotado por una palabra (no distingue mayúsculas ni tildes). Funciona junto con los filtros y también acota «Copiar la lista». Es solo lectura.</li></ul>';
@@ -2955,7 +2956,9 @@ function ltList(){
   L.forEach(function(x){
     h+='<div class="card"><p class="mut sm" style="margin:0">'+esc(fmtDate(utc(x.d)))+' · '+LT_T[x.k]+'</p><p style="margin:2px 0;overflow-wrap:anywhere"><b>'+esc(x.t)+'</b></p>'+(x.n?'<p class="sm" style="margin:2px 0;overflow-wrap:anywhere;white-space:pre-wrap">'+esc(x.n)+'</p>':'')+'</div>';
   });
-  if(L.length)h+='<div class="row" style="margin-top:14px;gap:8px"><button class="chip" data-a="ltcopy">Copiar la lista</button></div>';
+  if(L.length||ltQ.trim()||ltF!=="todo"){
+    h+='<div class="row" style="margin-top:14px;gap:8px">'+(L.length?'<button class="chip" data-a="ltcopy">Copiar la lista</button>':'')+((ltQ.trim()||ltF!=="todo")?'<button class="chip" data-a="ltclr" aria-label="Quitar la búsqueda y el filtro">Quitar búsqueda y filtro</button>':'')+'</div>';
+  }
   return h;
 }
 function vLt(){
@@ -2985,6 +2988,7 @@ document.addEventListener("click",function(ev){
   var a=t.getAttribute("data-a");
   if(a==="ltf"){ltF=t.getAttribute("data-v");render(true)}
   else if(a==="ltord"){ltOrd=ltOrd==="a"?"n":"a";render(true)}
+  else if(a==="ltclr"){ltQ="";ltF="todo";render(true)}
   else if(a==="ltcopy"){copyTxt(ltText(),t)}
 });
 
