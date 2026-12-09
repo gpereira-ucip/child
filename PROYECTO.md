@@ -1,6 +1,6 @@
 # Child: documento maestro del proyecto (fuente única)
 
-Actualizado: 8 dic 2026 · Versión de la app: 0.47 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
+Actualizado: 9 dic 2026 · Versión de la app: 0.48 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
 
 > Cualquier sesión que trabaje en Child debe leer este archivo primero y actualizarlo al terminar. Las sesiones de Claude no comparten memoria: este documento es la memoria.
 
@@ -17,7 +17,9 @@ No es la app PICU Pocket / Arucip (ese es otro proyecto, para profesionales de t
 - **Poco texto en lo inicial**; el detalle va plegado.
 - Perfiles inclusivos: «Estamos esperando» / «Ya está con nosotros». No preguntar cómo llegó el niño; la fecha de nacimiento puede ser aproximada; la sección Embarazo es de consulta general. Tabla de curvas «niñas/niños» sin suponer nada.
 
-## 3. Estado de la app (v0.47)
+## 3. Estado de la app (v0.48)
+- v0.48 (9/12) Línea de tiempo: cada chip de filtro muestra su cantidad («Álbum · 3», «Todo · N»), calculada con `ltBase()` (lista completa sin filtro; `ltItems` la filtra). Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (conteos, filtro, sin errores de consola ni desborde).
+
 - v0.47 (8/12) Línea de tiempo: botón «Quitar búsqueda y filtro» (`data-a="ltclr"`, dentro de `ltList`): aparece cuando hay búsqueda o filtro (también sin resultados) y vuelve a «Todo» con el buscador vacío. Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (búsqueda sin resultados, filtro; sin errores de consola ni desborde).
 
 - v0.46 (7/12) Línea de tiempo: botón de orden (`ltOrd`, `data-a="ltord"`): primero lo más nuevo (por defecto) o lo más antiguo; «Copiar la lista» sigue copiando de lo más antiguo a lo más nuevo. Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (ambos órdenes; sin errores de consola ni desborde).
@@ -149,6 +151,7 @@ Basada en un resumen que pegó el usuario (no verificado una por una). Lo que se
 - Versión nativa (notificaciones, widgets, cifrado real).
 
 ## 9. Pendientes de revisión humana
+- Contadores en los filtros de la Línea de tiempo (v0.48): revisar el formato «Álbum · 3».
 - Botón de la Línea de tiempo (v0.47): revisar el texto «Quitar búsqueda y filtro».
 - Orden de la Línea de tiempo (v0.46): revisar los textos «Orden: primero lo más nuevo / más antiguo».
 - Contador de la Línea de tiempo (v0.45): revisar los textos «N anotaciones» y «Mostrando X de N».
