@@ -1,6 +1,6 @@
 # Child: documento maestro del proyecto (fuente única)
 
-Actualizado: 11 dic 2026 · Versión de la app: 0.49 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
+Actualizado: 12 dic 2026 · Versión de la app: 0.50 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
 
 > Cualquier sesión que trabaje en Child debe leer este archivo primero y actualizarlo al terminar. Las sesiones de Claude no comparten memoria: este documento es la memoria.
 
@@ -17,7 +17,9 @@ No es la app PICU Pocket / Arucip (ese es otro proyecto, para profesionales de t
 - **Poco texto en lo inicial**; el detalle va plegado.
 - Perfiles inclusivos: «Estamos esperando» / «Ya está con nosotros». No preguntar cómo llegó el niño; la fecha de nacimiento puede ser aproximada; la sección Embarazo es de consulta general. Tabla de curvas «niñas/niños» sin suponer nada.
 
-## 3. Estado de la app (v0.49)
+## 3. Estado de la app (v0.50)
+- v0.50 (12/12) Línea de tiempo: cada encabezado de mes muestra su cantidad («Diciembre de 2026 · 3»), contada sobre la lista ya filtrada (`MC` dentro de `ltList`). Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (varios meses y años, orden, filtro; sin errores de consola ni desborde).
+
 - v0.49 (11/12) Línea de tiempo: las anotaciones se agrupan por mes con un encabezado («Diciembre de 2026») dentro de `ltList` (respeta filtro, búsqueda y orden; «Copiar la lista» no cambia). Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (orden nuevo y antiguo, varios meses y años; sin errores de consola ni desborde).
 
 - v0.48 (9/12) Línea de tiempo: cada chip de filtro muestra su cantidad («Álbum · 3», «Todo · N»), calculada con `ltBase()` (lista completa sin filtro; `ltItems` la filtra). Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (conteos, filtro, sin errores de consola ni desborde).
@@ -153,6 +155,7 @@ Basada en un resumen que pegó el usuario (no verificado una por una). Lo que se
 - Versión nativa (notificaciones, widgets, cifrado real).
 
 ## 9. Pendientes de revisión humana
+- Encabezados de mes de la Línea de tiempo (v0.49/v0.50): revisar el formato «Diciembre de 2026 · 3».
 - Contadores en los filtros de la Línea de tiempo (v0.48): revisar el formato «Álbum · 3».
 - Botón de la Línea de tiempo (v0.47): revisar el texto «Quitar búsqueda y filtro».
 - Orden de la Línea de tiempo (v0.46): revisar los textos «Orden: primero lo más nuevo / más antiguo».

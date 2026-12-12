@@ -705,7 +705,7 @@ function openProf(){
   h+='<label class="f" for="p-p">Teléfono del pediatra</label><input id="p-p" type="tel" value="'+esc(S.ped)+'">';
   h+='<label class="f" for="p-t">Centro de toxicología</label><input id="p-t" type="tel" value="'+esc(S.tox)+'" placeholder="Agregá el de tu zona">';
   h+=profExtra();h+='<div class="row" style="margin-top:22px"><button class="btn" data-a="savepp">Guardar</button><button class="btn ghost" data-a="wipe">Borrar todo</button></div>';
-  h+='<p class="fine">Child es una guía general basada en recomendaciones de organismos de pediatría y salud. No hace diagnósticos ni reemplaza la consulta con un profesional. Versión de prueba 0.49.</p>';
+  h+='<p class="fine">Child es una guía general basada en recomendaciones de organismos de pediatría y salud. No hace diagnósticos ni reemplaza la consulta con un profesional. Versión de prueba 0.50.</p>';
   document.getElementById("shp").innerHTML=h;document.getElementById("sh").classList.add("on");
 }
 function closeSheet(){document.getElementById("sh").classList.remove("on");pm=null}
@@ -958,11 +958,11 @@ function doExport(){
 }
 function openAbout(){
   var rev=REVIEW.revisor?esc(REVIEW.revisor)+" ("+esc(REVIEW.fecha)+")":"pendiente";
-  var h=CLOSEX+'<h2>Acerca de Child</h2><p class="mut sm">Versión de prueba 0.49</p>';
+  var h=CLOSEX+'<h2>Acerca de Child</h2><p class="mut sm">Versión de prueba 0.50</p>';
   h+='<div class="banner amb">Estado del contenido: borrador. Revisión médica: '+rev+'.</div>';
   h+='<h3>Fuentes</h3><ul class="sm"><li>Hitos: CDC y AAP (2022).</li><li>Pantallas: OMS (2019) y AAP.</li><li>Sueño: AASM (2016) y AAP.</li><li>Alimentación y crianza: OMS, AAP y SAP.</li><li>Embarazo: textos de embriología y obstetricia, por contrastar con la bibliografía de la cátedra.</li></ul>';
   h+='<h3>Qué es y qué no es</h3><p class="sm">Child es una guía general. No diagnostica, no indica tratamientos ni reemplaza la consulta con un profesional. Las ilustraciones del embarazo son esquemáticas.</p>';
-  h+='<h3>Novedades de la 0.49</h3><ul class="sm"><li>Línea de tiempo: las anotaciones se agrupan por mes («diciembre de 2026»), así es más fácil ubicarse. Es solo lectura.</li></ul>';
+  h+='<h3>Novedades de la 0.50</h3><ul class="sm"><li>Línea de tiempo: cada mes muestra cuántas anotaciones tiene («Diciembre de 2026 · 3»). Es solo lectura.</li></ul><h3>Novedades de la 0.49</h3><ul class="sm"><li>Línea de tiempo: las anotaciones se agrupan por mes («diciembre de 2026»), así es más fácil ubicarse. Es solo lectura.</li></ul>';
   h+='<h3>Novedades de la 0.48</h3><ul class="sm"><li>Línea de tiempo: cada filtro muestra cuántas anotaciones tiene (por ejemplo «Álbum · 3»), así se ve de un vistazo qué hay en cada pestaña. Es solo lectura.</li></ul>';
   h+='<h3>Novedades de la 0.47</h3><ul class="sm"><li>Línea de tiempo: un botón «Quitar búsqueda y filtro» para volver a ver todo de una vez (aparece cuando hay una búsqueda o un filtro). Es solo lectura.</li></ul>';
   h+='<h3>Novedades de la 0.46</h3><ul class="sm"><li>Línea de tiempo: un botón para elegir si se ve primero lo más nuevo o lo más antiguo. «Copiar la lista» sigue copiando de lo más antiguo a lo más nuevo. Es solo lectura.</li></ul>';
@@ -2959,10 +2959,11 @@ function ltList(){
   if(ltOrd==="a")L=L.slice().reverse();
   if(!L.length)h+='<p class="mut">'+(ltQ.trim()?'No hay anotaciones que coincidan con esa búsqueda.':'Todavía no hay anotaciones para mostrar.')+'</p>';
   if(ltTot)h+='<p class="mut sm" id="lt-n" aria-live="polite" style="margin:0 0 8px">'+(L.length===ltTot?(ltTot===1?'1 anotación':ltTot+' anotaciones'):'Mostrando '+L.length+' de '+ltTot)+'</p>';
-  var LM=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],lm="";
+  var LM=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],lm="",MC={};
+  L.forEach(function(x){var k=String(x.d).slice(0,7);MC[k]=(MC[k]||0)+1});
   L.forEach(function(x){
     var mk=String(x.d).slice(0,7);
-    if(mk!==lm){lm=mk;var mi=parseInt(mk.slice(5,7),10)-1;if(mi>=0&&mi<12)h+='<h3 class="sm" style="margin:14px 0 6px">'+LM[mi].charAt(0).toUpperCase()+LM[mi].slice(1)+' de '+esc(mk.slice(0,4))+'</h3>'}
+    if(mk!==lm){lm=mk;var mi=parseInt(mk.slice(5,7),10)-1;if(mi>=0&&mi<12)h+='<h3 class="sm" style="margin:14px 0 6px">'+LM[mi].charAt(0).toUpperCase()+LM[mi].slice(1)+' de '+esc(mk.slice(0,4))+' · '+MC[mk]+'</h3>'}
     h+='<div class="card"><p class="mut sm" style="margin:0">'+esc(fmtDate(utc(x.d)))+' · '+LT_T[x.k]+'</p><p style="margin:2px 0;overflow-wrap:anywhere"><b>'+esc(x.t)+'</b></p>'+(x.n?'<p class="sm" style="margin:2px 0;overflow-wrap:anywhere;white-space:pre-wrap">'+esc(x.n)+'</p>':'')+'</div>';
   });
   if(L.length||ltQ.trim()||ltF!=="todo"){
