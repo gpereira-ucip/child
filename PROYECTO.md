@@ -1,6 +1,6 @@
 # Child: documento maestro del proyecto (fuente única)
 
-Actualizado: 14 dic 2026 · Versión de la app: 0.52 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
+Actualizado: 15 dic 2026 · Versión de la app: 0.53 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
 
 > Cualquier sesión que trabaje en Child debe leer este archivo primero y actualizarlo al terminar. Las sesiones de Claude no comparten memoria: este documento es la memoria.
 
@@ -17,7 +17,9 @@ No es la app PICU Pocket / Arucip (ese es otro proyecto, para profesionales de t
 - **Poco texto en lo inicial**; el detalle va plegado.
 - Perfiles inclusivos: «Estamos esperando» / «Ya está con nosotros». No preguntar cómo llegó el niño; la fecha de nacimiento puede ser aproximada; la sección Embarazo es de consulta general. Tabla de curvas «niñas/niños» sin suponer nada.
 
-## 3. Estado de la app (v0.52)
+## 3. Estado de la app (v0.53)
+- v0.53 (15/12) Línea de tiempo: el aviso de lista vacía (`ltList`) ahora distingue tres casos: búsqueda sin coincidencias, filtro de un tipo sin anotaciones («Todavía no hay anotaciones de «Dibujos». Cuando anotes algo en esa pestaña del Registro, aparece acá.») y nada anotado todavía (indica dónde anotar). Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (vacío, una palabra, filtro sin datos, búsqueda sin resultados; sin errores de consola ni desborde).
+
 - v0.52 (14/12) Línea de tiempo: `ltText` («Copiar la lista») empieza con una línea de resumen: cantidad de anotaciones, período («De X a Y», si hay más de un día) y, si los hay, «Filtro: …» y «Búsqueda: …». El resto del texto no cambia (de lo más antiguo a lo más nuevo). Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (todo, filtro, búsqueda, una sola anotación; sin errores de consola ni desborde).
 
 - v0.51 (13/12) Línea de tiempo: párrafo `#lt-r` bajo el contador con el período de la lista («De 3 de marzo de 2026 a 12 de diciembre de 2026»), sobre la lista ya filtrada; no aparece con una sola anotación ni si todas son del mismo día. Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (ambos órdenes, filtro y búsqueda; sin errores de consola ni desborde).
@@ -159,6 +161,7 @@ Basada en un resumen que pegó el usuario (no verificado una por una). Lo que se
 - Versión nativa (notificaciones, widgets, cifrado real).
 
 ## 9. Pendientes de revisión humana
+- Avisos de lista vacía de la Línea de tiempo (v0.53): revisar los tres textos.
 - Copiar la lista de la Línea de tiempo (v0.52): revisar la línea de resumen («3 anotaciones · De X a Y · Filtro: Álbum · Búsqueda: paso»).
 - Período de la Línea de tiempo (v0.51): revisar el formato «De X a Y».
 - Encabezados de mes de la Línea de tiempo (v0.49/v0.50): revisar el formato «Diciembre de 2026 · 3».
