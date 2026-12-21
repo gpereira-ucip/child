@@ -1,6 +1,6 @@
 # Child: documento maestro del proyecto (fuente única)
 
-Actualizado: 20 dic 2026 · Versión de la app: 0.58 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
+Actualizado: 21 dic 2026 · Versión de la app: 0.59 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
 
 > Cualquier sesión que trabaje en Child debe leer este archivo primero y actualizarlo al terminar. Las sesiones de Claude no comparten memoria: este documento es la memoria.
 
@@ -17,7 +17,8 @@ No es la app PICU Pocket / Arucip (ese es otro proyecto, para profesionales de t
 - **Poco texto en lo inicial**; el detalle va plegado.
 - Perfiles inclusivos: «Estamos esperando» / «Ya está con nosotros». No preguntar cómo llegó el niño; la fecha de nacimiento puede ser aproximada; la sección Embarazo es de consulta general. Tabla de curvas «niñas/niños» sin suponer nada.
 
-## 3. Estado de la app (v0.58)
+## 3. Estado de la app (v0.59)
+- v0.59 (21/12) Línea de tiempo: el botón «Período» suma «Este mes» (`ltP="c"`, desde el día 1 del mes en curso) entre «Este año» y «Últimos 30 días». Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (4 anotaciones: 4 / 3 / 2 / 2 según período; sin errores de consola ni desborde).
 - v0.58 (20/12) Línea de tiempo: botón «Período» (`data-a="ltper"`, estado `ltP`, `ltFrom`) que rota entre «Todo el tiempo», «Este año» y «Últimos 30 días»; filtra por fecha, aparece en «Copiar/Compartir la lista» («Período: …»), en el aviso de lista vacía y lo limpia «Quitar búsqueda y filtro». Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (3 anotaciones: 3 / 2 / 1 según período; sin errores de consola ni desborde).
 
 - v0.57 (19/12) Línea de tiempo: botón «Compartir la lista» (`data-a="ltshare"`, con `shareTxt`; solo aparece si el navegador tiene `navigator.share`) junto a «Copiar la lista», con el mismo texto de `ltText`. Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (con `navigator.share` simulado: recibe título y texto; sin errores de consola ni desborde).
@@ -171,6 +172,7 @@ Basada en un resumen que pegó el usuario (no verificado una por una). Lo que se
 - Versión nativa (notificaciones, widgets, cifrado real).
 
 ## 9. Pendientes de revisión humana
+- Período «Este mes» de la Línea de tiempo (v0.59): revisar el texto «Este mes» y el orden de rotación (Todo el tiempo, Este año, Este mes, Últimos 30 días).
 - Período de la Línea de tiempo (v0.58): revisar los textos «Período: Todo el tiempo / Este año / Últimos 30 días» y el aviso «No hay anotaciones en «…». Probá con otro período.».
 - Botón «Compartir la lista» de la Línea de tiempo (v0.57): revisar el texto.
 - Botón «Ver en…» de la Línea de tiempo (v0.56): revisar el texto.
