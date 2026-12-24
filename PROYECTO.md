@@ -1,6 +1,6 @@
 # Child: documento maestro del proyecto (fuente única)
 
-Actualizado: 23 dic 2026 · Versión de la app: 0.61 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
+Actualizado: 24 dic 2026 · Versión de la app: 0.62 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
 
 > Cualquier sesión que trabaje en Child debe leer este archivo primero y actualizarlo al terminar. Las sesiones de Claude no comparten memoria: este documento es la memoria.
 
@@ -17,7 +17,8 @@ No es la app PICU Pocket / Arucip (ese es otro proyecto, para profesionales de t
 - **Poco texto en lo inicial**; el detalle va plegado.
 - Perfiles inclusivos: «Estamos esperando» / «Ya está con nosotros». No preguntar cómo llegó el niño; la fecha de nacimiento puede ser aproximada; la sección Embarazo es de consulta general. Tabla de curvas «niñas/niños» sin suponer nada.
 
-## 3. Estado de la app (v0.61)
+## 3. Estado de la app (v0.62)
+- v0.62 (24/12) Álbum: con la foto abierta, botones «‹ Más nueva» / «Más antigua ›» y contador «2 de 3» (orden de la lista; los recuerdos sin foto se saltean; no aparecen si hay una sola foto). Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (recorrido, extremos, título largo, una sola foto; sin errores de consola ni desborde).
 - v0.61 (23/12) Álbum: tocar la foto de un recuerdo la muestra entera (`openFoto`, `data-a="verfoto"`) con título, fecha, edad y nota, en la hoja de siempre (fondo blanco). Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (foto vertical y horizontal, título largo, abrir y cerrar; sin errores de consola ni desborde).
 - v0.60 (22/12) Álbum: una foto por recuerdo (campo `f` en los ítems de `alb`, JPEG en data URL). Se elige al anotar o después («Agregar foto» / «Quitar foto»). `albShrink` la redibuja en un canvas (lado máx. 900 px, hasta ~160.000 caracteres; sin metadatos ni ubicación); tope de 3.000.000 de caracteres de fotos entre todos los hijos (`ALB_MAX`), con porcentaje usado a la vista. `save()` ahora devuelve true/false y avisa una vez si no puede guardar (antes fallaba en silencio). Las fotos van en la copia de seguridad; no salen en textos copiados ni en el resumen. Sin contenido clínico. Probada en Chromium 390x844 (imagen grande, archivo inválido, recargar, quitar, tope, almacenamiento lleno; sin errores de consola ni desborde). Falta probarla con fotos reales en un teléfono.
 - v0.59 (21/12) Línea de tiempo: el botón «Período» suma «Este mes» (`ltP="c"`, desde el día 1 del mes en curso) entre «Este año» y «Últimos 30 días». Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (4 anotaciones: 4 / 3 / 2 / 2 según período; sin errores de consola ni desborde).
@@ -174,6 +175,7 @@ Basada en un resumen que pegó el usuario (no verificado una por una). Lo que se
 - Versión nativa (notificaciones, widgets, cifrado real).
 
 ## 9. Pendientes de revisión humana
+- Pasar entre fotos (v0.62): revisar los textos «‹ Más nueva», «Más antigua ›» y «2 de 3», y probarlo en el teléfono.
 - Ver foto grande en el Álbum (v0.61): probar en el teléfono con fotos verticales y horizontales.
 - Fotos del Álbum (v0.60): probar en el teléfono con fotos reales (cámara y galería, orientación, iPhone); revisar los textos y el aviso de almacenamiento lleno. La copia de seguridad ahora incluye las fotos: pesa más y contiene imágenes de la familia.
 - Período «Este mes» de la Línea de tiempo (v0.59): revisar el texto «Este mes» y el orden de rotación (Todo el tiempo, Este año, Este mes, Últimos 30 días).
