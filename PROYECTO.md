@@ -1,6 +1,6 @@
 # Child: documento maestro del proyecto (fuente única)
 
-Actualizado: 24 dic 2026 · Versión de la app: 0.62 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
+Actualizado: 25 dic 2026 · Versión de la app: 0.63 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
 
 > Cualquier sesión que trabaje en Child debe leer este archivo primero y actualizarlo al terminar. Las sesiones de Claude no comparten memoria: este documento es la memoria.
 
@@ -17,7 +17,8 @@ No es la app PICU Pocket / Arucip (ese es otro proyecto, para profesionales de t
 - **Poco texto en lo inicial**; el detalle va plegado.
 - Perfiles inclusivos: «Estamos esperando» / «Ya está con nosotros». No preguntar cómo llegó el niño; la fecha de nacimiento puede ser aproximada; la sección Embarazo es de consulta general. Tabla de curvas «niñas/niños» sin suponer nada.
 
-## 3. Estado de la app (v0.62)
+## 3. Estado de la app (v0.63)
+- v0.63 (25/12) Registro > Día a día: cuadro «Lo anotado hoy» (`hoyHTML`, `#hoy`): comidas y tomas (pecho y biberón), pañales (con pis / con caca), minutos de sueño, medicación, temperaturas y notas anotadas desde las 0 h; no aparece si no hay nada hoy. El sueño se cuenta por la fecha y hora de la anotación (no se parte entre dos días). Solo cuenta: sin metas, valores esperados ni interpretación. Cubre el «panel de resumen del día» de la sección 7 ter. Probada en Chromium 390x844 (con datos, al borrar, solo datos viejos, vacío; sin errores de consola ni desborde).
 - v0.62 (24/12) Álbum: con la foto abierta, botones «‹ Más nueva» / «Más antigua ›» y contador «2 de 3» (orden de la lista; los recuerdos sin foto se saltean; no aparecen si hay una sola foto). Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (recorrido, extremos, título largo, una sola foto; sin errores de consola ni desborde).
 - v0.61 (23/12) Álbum: tocar la foto de un recuerdo la muestra entera (`openFoto`, `data-a="verfoto"`) con título, fecha, edad y nota, en la hoja de siempre (fondo blanco). Solo lectura, sin contenido clínico. Probada en Chromium 390x844 (foto vertical y horizontal, título largo, abrir y cerrar; sin errores de consola ni desborde).
 - v0.60 (22/12) Álbum: una foto por recuerdo (campo `f` en los ítems de `alb`, JPEG en data URL). Se elige al anotar o después («Agregar foto» / «Quitar foto»). `albShrink` la redibuja en un canvas (lado máx. 900 px, hasta ~160.000 caracteres; sin metadatos ni ubicación); tope de 3.000.000 de caracteres de fotos entre todos los hijos (`ALB_MAX`), con porcentaje usado a la vista. `save()` ahora devuelve true/false y avisa una vez si no puede guardar (antes fallaba en silencio). Las fotos van en la copia de seguridad; no salen en textos copiados ni en el resumen. Sin contenido clínico. Probada en Chromium 390x844 (imagen grande, archivo inválido, recargar, quitar, tope, almacenamiento lleno; sin errores de consola ni desborde). Falta probarla con fotos reales en un teléfono.
@@ -155,7 +156,7 @@ Son la tanda 1 (30) y las primeras 20 de la tanda 2, en el orden de la sección 
 ## 7 ter. Comparación con otras apps (6 nov 2026)
 Basada en un resumen que pegó el usuario (no verificado una por una). Lo que se puede replicar en un HTML sin conexión se hace; lo demás queda anotado.
 - **Crianza: Guía para Padres (CAECE/ETCI), Crianza+ (UNICEF):** información con evidencia. Child lo cubre con la Guía de 63 capítulos; falta cargar el contenido (depende del usuario).
-- **Glow Baby / Baby Tracker:** tomas, sueño, pañales, hitos, medicación, artículos. Child tiene comida (pecho/biberón), sueño, medicación, hitos; v0.8 sumó pañales. Falta: cronómetro de lactancia con lado, y un panel de resumen del día.
+- **Glow Baby / Baby Tracker** (el panel del día quedó en v0.63): tomas, sueño, pañales, hitos, medicación, artículos. Child tiene comida (pecho/biberón), sueño, medicación, hitos; v0.8 sumó pañales. Falta: cronómetro de lactancia con lado, y un panel de resumen del día.
 - **Cozi / FamilyWall:** agenda compartida, tareas, compras, gastos. v0.8 sumó Agenda con .ics. Falta: tareas de crianza y lista de compras; lo compartido en tiempo real no se puede sin servidor.
 - **Divermind:** rutinas con pictogramas y acceso rápido para quien cuida. Falta: rutinas visuales (candidato) y (el «modo niñera» quedó hecho en v0.17: Registro > Quien cuida).
 - **OurFamilyWizard / TalkingParents:** custodia compartida, gastos, mensajes inalterables. No replicable sin servidor; sí candidato: registro de gastos médicos y calendario de custodia.
@@ -175,6 +176,7 @@ Basada en un resumen que pegó el usuario (no verificado una por una). Lo que se
 - Versión nativa (notificaciones, widgets, cifrado real).
 
 ## 9. Pendientes de revisión humana
+- «Lo anotado hoy» (v0.63): revisar los textos, las filas elegidas y la aclaración «No dice si es mucho o poco.».
 - Pasar entre fotos (v0.62): revisar los textos «‹ Más nueva», «Más antigua ›» y «2 de 3», y probarlo en el teléfono.
 - Ver foto grande en el Álbum (v0.61): probar en el teléfono con fotos verticales y horizontales.
 - Fotos del Álbum (v0.60): probar en el teléfono con fotos reales (cámara y galería, orientación, iPhone); revisar los textos y el aviso de almacenamiento lleno. La copia de seguridad ahora incluye las fotos: pesa más y contiene imágenes de la familia.
