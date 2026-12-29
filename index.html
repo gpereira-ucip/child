@@ -146,7 +146,8 @@ select:focus,input[type=number]:focus,input[type=datetime-local]:focus{border-co
 .qa button{border:1px solid var(--line);background:var(--w);border-radius:18px;padding:12px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:var(--sh);color:var(--ink)}
 .qa .ic{width:38px;height:38px;border-radius:13px}
 .qa .ic svg{width:22px;height:22px}
-.dayh{font-family:var(--disp);font-weight:800;font-size:15px;color:var(--mut);margin:20px 0 4px;text-transform:capitalize}
+.dayh{font-family:var(--disp);font-weight:800;font-size:15px;color:var(--mut);margin:20px 0 4px}
+.dayh::first-letter{text-transform:uppercase}
 .ev{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
 .dayh+.ev{border-top:0}
 .ev .dot{width:10px;height:10px;border-radius:50%;margin-top:8px;flex:none}
@@ -706,7 +707,7 @@ function openProf(){
   h+='<label class="f" for="p-p">Teléfono del pediatra</label><input id="p-p" type="tel" value="'+esc(S.ped)+'">';
   h+='<label class="f" for="p-t">Centro de toxicología</label><input id="p-t" type="tel" value="'+esc(S.tox)+'" placeholder="Agregá el de tu zona">';
   h+=profExtra();h+='<div class="row" style="margin-top:22px"><button class="btn" data-a="savepp">Guardar</button><button class="btn ghost" data-a="wipe">Borrar todo</button></div>';
-  h+='<p class="fine">Child es una guía general basada en recomendaciones de organismos de pediatría y salud. No hace diagnósticos ni reemplaza la consulta con un profesional. Versión de prueba 0.66.</p>';
+  h+='<p class="fine">Child es una guía general basada en recomendaciones de organismos de pediatría y salud. No hace diagnósticos ni reemplaza la consulta con un profesional. Versión de prueba 0.67.</p>';
   document.getElementById("shp").innerHTML=h;document.getElementById("sh").classList.add("on");
 }
 function closeSheet(){document.getElementById("sh").classList.remove("on");pm=null}
@@ -830,6 +831,33 @@ function hoyHTML(){
   if(not.length)add("Notas",not.length);
   return '<div class="card" id="hoy"><p class="eyebrow" style="margin-bottom:8px">Lo anotado hoy</p>'+rows.join("")+'<p class="mut sm" style="margin:8px 0 0">Solo cuenta lo que anotaste desde las 0 h. No dice si es mucho o poco.</p></div>';
 }
+/* v0.67: conteo de los ultimos 7 dias, contando hoy (sin promedios ni interpretacion) */
+function semData(){
+  var h=today(),x=new Date();x.setDate(x.getDate()-6);
+  var d=today(x),L=S.log.filter(function(e){var k=dayKey(e.t);return k>=d&&k<=h});
+  if(!L.some(function(e){return dayKey(e.t)!==h}))return null;
+  var rows=[];
+  function dias(a){var o={},n;a.forEach(function(e){o[dayKey(e.t)]=1});n=Object.keys(o).length;return "en "+n+(n===1?" día":" días")}
+  [["comida","Comidas y tomas"],["panal","Pañales"],["sueno","Sueño anotado"],["med","Medicación"],["fiebre","Temperaturas"],["nota","Notas"]].forEach(function(t){
+    var a=L.filter(function(e){return e.k===t[0]});if(!a.length)return;
+    var v=String(a.length),det=[];
+    if(t[0]==="comida"){var pe=a.filter(function(e){return e.n==="Pecho"}).length,bi=a.filter(function(e){return e.n==="Biberón"}).length;if(pe)det.push("pecho "+pe);if(bi)det.push("biberón "+bi)}
+    if(t[0]==="panal")det.push("con pis "+a.filter(function(e){return /pis/i.test(e.n||"")}).length,"con caca "+a.filter(function(e){return /caca/i.test(e.n||"")}).length);
+    if(t[0]==="sueno")v=durTxt(a.reduce(function(m,e){return m+(e.v||0)},0));
+    det.push(dias(a));
+    rows.push([t[1],v,det.join(" · ")]);
+  });
+  return {de:fmtDate(utc(d)),a:fmtDate(utc(h)),rows:rows};
+}
+function semHTML(){
+  var D=semData();if(!D)return "";
+  var rows=D.rows.map(function(r){return '<div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #ECEAE3"><span style="flex:none">'+r[0]+'</span><b style="text-align:right">'+r[1]+'<span class="mut sm" style="display:block;font-weight:400">'+r[2]+'</span></b></div>'}).join("");
+  return '<div class="card" id="sem7" style="padding:4px 20px"><details><summary>Últimos 7 días</summary><div class="b"><p class="mut sm" style="margin:0 0 8px">Del '+D.de+' al '+D.a+'.</p>'+rows+'<p class="mut sm" style="margin:8px 0 12px">Solo cuenta lo anotado; un día sin anotaciones no quiere decir que no haya pasado nada. No dice si es mucho o poco.</p><button class="btn ghost s" data-a="semcopy">Copiar</button></div></details></div>';
+}
+function semText(){
+  var D=semData();if(!D)return "";
+  return ["Child · Últimos 7 días (del "+D.de+" al "+D.a+")",""].concat(D.rows.map(function(r){return r[0]+": "+r[1]+" ("+r[2]+")"}),["","Solo cuenta lo anotado por la familia."]).join("\n");
+}
 function vRegDia(){
   var h='<p class="eyebrow">Registro</p><h1 class="h1" style="margin-bottom:14px">Día a día</h1><div class="qa">';
   Object.keys(KINDS).forEach(function(k){var K=KINDS[k];h+='<button data-a="addlog" data-k="'+k+'"><span class="ic '+K[2]+'">'+svg(K[3])+'</span>'+(k==="fiebre"?"Fiebre":K[0])+'</button>'});
@@ -839,6 +867,7 @@ function vRegDia(){
   if(lf&&m!=null&&m<3&&lf.v>=38)h+='<div class="banner red">Bebé menor de 3 meses con 38 °C o más: es una urgencia. No esperes.</div><div style="margin-bottom:14px">'+emergBtn()+'</div>';
   lastMeds().forEach(function(e){h+='<div class="medb"><span class="ic b">'+svg("pill")+'</span><span><b>'+esc(e.n)+': última dosis hace '+ago(e.t)+'</b><span class="mut sm">a las '+hhmm(e.t)+(e.d?" · "+esc(e.d):"")+'. Seguí siempre la indicación de tu pediatra.</span></span></div>'});
   h+=hoyHTML();
+  h+=semHTML();
   h+=chartHTML();
   h+='<div class="chips fl">';
   [["todo","Todo"],["fiebre","Fiebre"],["med","Medicación"],["comida","Comidas"],["panal","Pañales"],["sueno","Sueño"],["nota","Notas"]].forEach(function(f){h+='<button class="chip'+(logF===f[0]?" on":"")+'" data-a="logf" data-f="'+f[0]+'">'+f[1]+'</button>'});
@@ -975,11 +1004,11 @@ function doExport(){
 }
 function openAbout(){
   var rev=REVIEW.revisor?esc(REVIEW.revisor)+" ("+esc(REVIEW.fecha)+")":"pendiente";
-  var h=CLOSEX+'<h2>Acerca de Child</h2><p class="mut sm">Versión de prueba 0.66</p>';
+  var h=CLOSEX+'<h2>Acerca de Child</h2><p class="mut sm">Versión de prueba 0.67</p>';
   h+='<div class="banner amb">Estado del contenido: borrador. Revisión médica: '+rev+'.</div>';
   h+='<h3>Fuentes</h3><ul class="sm"><li>Hitos: CDC y AAP (2022).</li><li>Pantallas: OMS (2019) y AAP.</li><li>Sueño: AASM (2016) y AAP.</li><li>Alimentación y crianza: OMS, AAP y SAP.</li><li>Embarazo: textos de embriología y obstetricia, por contrastar con la bibliografía de la cátedra.</li></ul>';
   h+='<h3>Qué es y qué no es</h3><p class="sm">Child es una guía general. No diagnostica, no indica tratamientos ni reemplaza la consulta con un profesional. Las ilustraciones del embarazo son esquemáticas.</p>';
-  h+='<h3>Novedades de la 0.66</h3><ul class="sm"><li>Resumen para la consulta: ahora incluye las vacunas que anotaste, con fecha y dosis, lote o lugar. Es tu propia lista: no reemplaza el carnet ni calcula cuáles faltan.</li></ul><h3>De la 0.65</h3><ul class="sm"><li>Registro: nueva pestaña «Vacunas» para anotar las que ya le dieron (fecha, vacuna y dosis, lote o lugar), copiando el carnet. También aparece en la Línea de tiempo y se abre desde el capítulo del calendario. No calcula cuáles faltan.</li></ul><h3>De la 0.64</h3><ul class="sm"><li>Guía, capítulo 16: Calendario Nacional de Vacunación 2026 de Argentina (fuente oficial; borrador, sin revisión médica). También se abre desde Inicio.</li></ul><h3>De la 0.63</h3><ul class="sm"><li>Registro &gt; Día a día: «Lo anotado hoy» junta en un cuadro las comidas y tomas, pañales, sueño y demás anotaciones del día. Solo cuenta; no interpreta.</li></ul><h3>De la 0.62</h3><ul class="sm"><li>Álbum: con la foto abierta, pasá a la foto más nueva o más antigua sin volver a la lista.</li></ul><h3>De la 0.61</h3><ul class="sm"><li>Álbum: tocá la foto de un recuerdo para verla entera, con su fecha y su nota.</li></ul><h3>De la 0.60</h3><ul class="sm"><li>Álbum: cada recuerdo puede tener una foto. Se achica, queda solo en este dispositivo y va en la copia de seguridad. Hay un espacio limitado: guardá los originales en tu galería.</li></ul><h3>De la 0.59</h3><ul class="sm"><li>Línea de tiempo: el botón «Período» suma «Este mes» (desde el día 1 del mes en curso). Es solo lectura.</li></ul><h3>De la 0.58</h3><ul class="sm"><li>Línea de tiempo: botón «Período» para ver todo el tiempo, solo este año o los últimos 30 días. Es solo lectura.</li></ul><h3>De la 0.57</h3><ul class="sm"><li>Línea de tiempo: botón «Compartir la lista» (si el teléfono lo permite), con el mismo texto que «Copiar la lista». Es solo lectura.</li></ul><h3>De la 0.56</h3><ul class="sm"><li>Línea de tiempo: cada anotación tiene un botón «Ver en…» que abre la pestaña del Registro donde se escribió, para cambiarla o quitarla. Es solo lectura.</li></ul><h3>De la 0.55</h3><ul class="sm"><li>Línea de tiempo: «Copiar la lista» ahora incluye también la edad que tenía el niño en cada anotación («Tenía 1 año y 2 meses»), igual que en pantalla. Es solo lectura.</li></ul><h3>De la 0.54</h3><ul class="sm"><li>Línea de tiempo: cada anotación muestra la edad que tenía el niño ese día («Tenía 1 año y 2 meses»), si cargaste su fecha de nacimiento. Es solo lectura y no compara con edades esperadas.</li></ul><h3>De la 0.53</h3><ul class="sm"><li>Línea de tiempo: cuando no hay nada para mostrar, el aviso explica por qué (todavía no anotaste nada, o no hay anotaciones de ese tipo) y dónde anotar. Es solo lectura.</li></ul><h3>De la 0.52</h3><ul class="sm"><li>Línea de tiempo: «Copiar la lista» ahora empieza con una línea que dice cuántas anotaciones son, el período y, si había, el filtro o la búsqueda. Es solo lectura.</li></ul><h3>De la 0.51</h3><ul class="sm"><li>Línea de tiempo: debajo del contador se ve el período que abarca la lista («De 3 de marzo de 2026 a 12 de diciembre de 2026»). Es solo lectura.</li></ul><h3>De la 0.50</h3><ul class="sm"><li>Línea de tiempo: cada mes muestra cuántas anotaciones tiene («Diciembre de 2026 · 3»). Es solo lectura.</li></ul><h3>Novedades de la 0.49</h3><ul class="sm"><li>Línea de tiempo: las anotaciones se agrupan por mes («diciembre de 2026»), así es más fácil ubicarse. Es solo lectura.</li></ul>';
+  h+='<h3>Novedades de la 0.67</h3><ul class="sm"><li>Registro, Día a día: «Últimos 7 días» suma lo anotado (comidas y tomas, pañales, sueño, medicación, temperaturas y notas), con la cantidad de días con anotaciones, y se puede copiar. Solo cuenta: no dice si es mucho o poco.</li><li>Las fechas de las listas ya no salen como «27 De Diciembre».</li></ul><h3>De la 0.66</h3><ul class="sm"><li>Resumen para la consulta: ahora incluye las vacunas que anotaste, con fecha y dosis, lote o lugar. Es tu propia lista: no reemplaza el carnet ni calcula cuáles faltan.</li></ul><h3>De la 0.65</h3><ul class="sm"><li>Registro: nueva pestaña «Vacunas» para anotar las que ya le dieron (fecha, vacuna y dosis, lote o lugar), copiando el carnet. También aparece en la Línea de tiempo y se abre desde el capítulo del calendario. No calcula cuáles faltan.</li></ul><h3>De la 0.64</h3><ul class="sm"><li>Guía, capítulo 16: Calendario Nacional de Vacunación 2026 de Argentina (fuente oficial; borrador, sin revisión médica). También se abre desde Inicio.</li></ul><h3>De la 0.63</h3><ul class="sm"><li>Registro &gt; Día a día: «Lo anotado hoy» junta en un cuadro las comidas y tomas, pañales, sueño y demás anotaciones del día. Solo cuenta; no interpreta.</li></ul><h3>De la 0.62</h3><ul class="sm"><li>Álbum: con la foto abierta, pasá a la foto más nueva o más antigua sin volver a la lista.</li></ul><h3>De la 0.61</h3><ul class="sm"><li>Álbum: tocá la foto de un recuerdo para verla entera, con su fecha y su nota.</li></ul><h3>De la 0.60</h3><ul class="sm"><li>Álbum: cada recuerdo puede tener una foto. Se achica, queda solo en este dispositivo y va en la copia de seguridad. Hay un espacio limitado: guardá los originales en tu galería.</li></ul><h3>De la 0.59</h3><ul class="sm"><li>Línea de tiempo: el botón «Período» suma «Este mes» (desde el día 1 del mes en curso). Es solo lectura.</li></ul><h3>De la 0.58</h3><ul class="sm"><li>Línea de tiempo: botón «Período» para ver todo el tiempo, solo este año o los últimos 30 días. Es solo lectura.</li></ul><h3>De la 0.57</h3><ul class="sm"><li>Línea de tiempo: botón «Compartir la lista» (si el teléfono lo permite), con el mismo texto que «Copiar la lista». Es solo lectura.</li></ul><h3>De la 0.56</h3><ul class="sm"><li>Línea de tiempo: cada anotación tiene un botón «Ver en…» que abre la pestaña del Registro donde se escribió, para cambiarla o quitarla. Es solo lectura.</li></ul><h3>De la 0.55</h3><ul class="sm"><li>Línea de tiempo: «Copiar la lista» ahora incluye también la edad que tenía el niño en cada anotación («Tenía 1 año y 2 meses»), igual que en pantalla. Es solo lectura.</li></ul><h3>De la 0.54</h3><ul class="sm"><li>Línea de tiempo: cada anotación muestra la edad que tenía el niño ese día («Tenía 1 año y 2 meses»), si cargaste su fecha de nacimiento. Es solo lectura y no compara con edades esperadas.</li></ul><h3>De la 0.53</h3><ul class="sm"><li>Línea de tiempo: cuando no hay nada para mostrar, el aviso explica por qué (todavía no anotaste nada, o no hay anotaciones de ese tipo) y dónde anotar. Es solo lectura.</li></ul><h3>De la 0.52</h3><ul class="sm"><li>Línea de tiempo: «Copiar la lista» ahora empieza con una línea que dice cuántas anotaciones son, el período y, si había, el filtro o la búsqueda. Es solo lectura.</li></ul><h3>De la 0.51</h3><ul class="sm"><li>Línea de tiempo: debajo del contador se ve el período que abarca la lista («De 3 de marzo de 2026 a 12 de diciembre de 2026»). Es solo lectura.</li></ul><h3>De la 0.50</h3><ul class="sm"><li>Línea de tiempo: cada mes muestra cuántas anotaciones tiene («Diciembre de 2026 · 3»). Es solo lectura.</li></ul><h3>Novedades de la 0.49</h3><ul class="sm"><li>Línea de tiempo: las anotaciones se agrupan por mes («diciembre de 2026»), así es más fácil ubicarse. Es solo lectura.</li></ul>';
   h+='<h3>Novedades de la 0.48</h3><ul class="sm"><li>Línea de tiempo: cada filtro muestra cuántas anotaciones tiene (por ejemplo «Álbum · 3»), así se ve de un vistazo qué hay en cada pestaña. Es solo lectura.</li></ul>';
   h+='<h3>Novedades de la 0.47</h3><ul class="sm"><li>Línea de tiempo: un botón «Quitar búsqueda y filtro» para volver a ver todo de una vez (aparece cuando hay una búsqueda o un filtro). Es solo lectura.</li></ul>';
   h+='<h3>Novedades de la 0.46</h3><ul class="sm"><li>Línea de tiempo: un botón para elegir si se ve primero lo más nuevo o lo más antiguo. «Copiar la lista» sigue copiando de lo más antiguo a lo más nuevo. Es solo lectura.</li></ul>';
@@ -1018,6 +1047,7 @@ document.addEventListener("click",function(ev){
   else if(a==="savelog")saveLog(t.getAttribute("data-k"));
   else if(a==="dur"){var n=document.getElementById("l-v");if(n)n.value=t.getAttribute("data-n")}
   else if(a==="dellog"){if(confirm("¿Borrar este registro?")){var id=t.getAttribute("data-id");S.log=S.log.filter(function(e){return e.id!==id});save();render(true)}}
+  else if(a==="semcopy"){copyTxt(semText(),t)}
   else if(a==="logf"){logF=t.getAttribute("data-f");render(true)}
   else if(a==="resumen")openResumen();
   else if(a==="resact"){var w=t.getAttribute("data-w"),tx=resumen();if(w==="copy")copyTxt(tx,t);else if(w==="share")shareTxt(tx,"Resumen para la consulta",t);else printTxt(tx)}
