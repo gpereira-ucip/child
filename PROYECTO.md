@@ -1,6 +1,6 @@
 # Child: documento maestro del proyecto (fuente única)
 
-Actualizado: 30 dic 2026 · Versión de la app: 0.68 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
+Actualizado: 31 dic 2026 · Versión de la app: 0.69 · Autor del proyecto: Gonzalo Gabriel Pereira (pediatra e intensivista pediátrico)
 
 > Cualquier sesión que trabaje en Child debe leer este archivo primero y actualizarlo al terminar. Las sesiones de Claude no comparten memoria: este documento es la memoria.
 
@@ -17,7 +17,8 @@ No es la app PICU Pocket / Arucip (ese es otro proyecto, para profesionales de t
 - **Poco texto en lo inicial**; el detalle va plegado.
 - Perfiles inclusivos: «Estamos esperando» / «Ya está con nosotros». No preguntar cómo llegó el niño; la fecha de nacimiento puede ser aproximada; la sección Embarazo es de consulta general. Tabla de curvas «niñas/niños» sin suponer nada.
 
-## 3. Estado de la app (v0.68)
+## 3. Estado de la app (v0.69)
+- v0.69 (31/12) «Bajar planilla (.csv)» también en Vacunas, Leche y Crecimiento (`vapRows`, `lecRows`, `grRows`, `byD`; en `lgMk` se activa con `csv:true`). Mismo formato que v0.68; el botón aparece solo si hay anotaciones. Crecimiento lleva las medidas anotadas, sin percentiles ni edad (decisión de la corrida: sin cálculos; las curvas de 5 a 19 siguen en borrador). Sin contenido clínico. Probada en Chromium 390x844 (descarga y contenido de los tres archivos; sin errores de consola ni desborde). Falta abrirlos en Excel y en un teléfono.
 - v0.68 (30/12) «Bajar planilla (.csv)» en Registro > Día a día (todo el registro diario, no solo el filtro; `logRows`) y en Gastos (`gasRows`); helpers `csvCell`/`csvDown`: separador «;», BOM, coma decimal y celdas que empiezan con = + - @ neutralizadas con apóstrofo. Solo lo anotado, sin cálculos ni contenido clínico. Cubre una parte de «CSV y PDF» (tanda 4, G). Probada en Chromium 390x844 (descarga y contenido de ambos archivos; sin errores de consola ni desborde). Falta abrirlo en Excel y en un teléfono.
 - v0.67 (29/12) Registro > Día a día: tarjeta plegada «Últimos 7 días» (`semData`, `semHTML`, `semText`, `#sem7`, `data-a="semcopy"`), debajo de «Lo anotado hoy»: totales de comidas y tomas, pañales, sueño, medicación, temperaturas y notas desde hace 6 días hasta hoy, con «en N días» y botón «Copiar». Sin promedios, metas ni interpretación; no aparece si lo anotado es solo de hoy. Además, las fechas de las listas ya no salen como «27 De Diciembre» (`.dayh`). Cubre una versión mínima del «resumen semanal» (tanda 4, A). Probada en Chromium 390x844 (con datos, solo hoy, datos viejos, vacío, copiar; sin errores de consola ni desborde).
 - v0.66 (28/12) Resumen para la consulta: `resumenVap` suma las vacunas anotadas (todas, de la más antigua a la más nueva, con dosis, lote o lugar) bajo «Vacunas anotadas por la familia (no reemplaza el carnet)»; sin vacunas el resumen no cambia. Se ajustaron el subtítulo del resumen y el texto de la pestaña Vacunas. No calcula pendientes. Probada en Chromium 390x844 (con dos vacunas y sin ninguna; sin errores de consola ni desborde).
@@ -168,7 +169,7 @@ Basada en un resumen que pegó el usuario (no verificado una por una). Lo que se
 - **Family Link, Qustodio, Kaspersky Safe Kids, Find My Kids:** control parental, GPS, bloqueo de apps. Exigen funciones del sistema operativo o servidor; una página web no puede. Child solo ofrece guía de pantallas y SOS. Se descarta salvo en la versión nativa.
 
 ## 8. Qué sigue (orden propuesto)
-- Exportación (v0.68): quedan sin planilla Crecimiento, Vacunas y Leche; sumarlas con `csvDown` si el usuario la encuentra útil.
+- Exportación (v0.69): registro diario, gastos, vacunas, leche y crecimiento ya tienen planilla. Queda «PDF» (tanda 4, G); próximo candidato: que el «Resumen para la consulta» se pueda imprimir o guardar como PDF desde el navegador.
 - Decisiones que dependen del autor sobre los capítulos 1 a 3: (a) el cap. 1 dice que no se recomienda el conteo rutinario de movimientos fetales como predictor único salvo riesgo; la app tiene la herramienta «Movimientos del bebé» (v0.10), que solo cuenta y pide consultar al equipo: decidir si se deja, se matiza o se quita; (b) el esquema de vacunación de los capítulos del autor es el de EE. UU.; el argentino oficial está en el cap. 16 (v0.64): decidir si se quiere reemplazar en esos textos; (c) mandar la bibliografía numerada [1]… de cada capítulo y las figuras; (d) la calculadora HEADS-ED (y cualquier calculadora de la guía) choca con la regla de no cargar calculadoras: confirmar si se carga; (e) alinear los hitos de la pestaña Desarrollo y la sección Etapas con los textos de los capítulos 2 y 3.
 - Calendario de vacunación: en 2027, revisar si el Ministerio publicó una edición nueva (las filas escolares dependen del año de nacimiento). El registro propio de vacunas aplicadas quedó hecho en v0.65; y desde v0.66 sale en el «Resumen para la consulta». Seguir con las ⏳ de la sección 7 quater cuando haya texto.
 - El «resumen semanal» mínimo quedó en v0.67 (solo cuenta). Falta decidir si se suma al «Resumen para la consulta».
@@ -182,6 +183,7 @@ Basada en un resumen que pegó el usuario (no verificado una por una). Lo que se
 - Versión nativa (notificaciones, widgets, cifrado real).
 
 ## 9. Pendientes de revisión humana
+- Planillas de Vacunas, Leche y Crecimiento (v0.69): abrirlas en Excel o Google Sheets; decidir si la de crecimiento debe sumar percentiles.
 - Planillas .csv (v0.68): abrirlas en Excel o Google Sheets y descargar desde el teléfono; revisar columnas, textos y el aviso de datos de la familia.
 - «Últimos 7 días» (v0.67): revisar los textos, que vaya plegada, que cuente hoy y los 6 días anteriores, y la aclaración «un día sin anotaciones no quiere decir que no haya pasado nada». No tiene contenido clínico.
 - Vacunas en el Resumen para la consulta (v0.66): revisar el título del bloque y el subtítulo; decidir si deben ir todas (hoy) o solo las recientes.
